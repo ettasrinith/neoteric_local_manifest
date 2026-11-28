@@ -11,7 +11,7 @@
 
   <!-- Peridot perf config cliff fixes (fork with 0x10A5 + touch boost tuning) -->
   <remove-project name="android_device_qcom_common" />
-  <project path="device/qcom/common" name="ettasrinith/android_device_qcom_common" remote="github" revision="peridot-perf-10a5-cliffs">
+  <project path="device/qcom/common" name="ettasrinith/android_device_qcom_common" remote="github" revision="cnb">
     <linkfile dest="vendor/qcom/build/tasks/generate_extra_images.mk" src="generate_extra_images.mk" />
     <!-- add guards for CAF repositories -->
     <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
@@ -41,5 +41,12 @@
     <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8750/audio/Android.mk" />
     <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8750/Android.mk" />
     <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+  </project>
+
+  <!-- Peridot boot-jar allow list from our soong fork -->
+  <remove-project name="android_build_soong" />
+  <project path="build/soong" name="ettasrinith/android_build_soong" remote="github" revision="peridot-boot-jars-allowlist">
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
 </manifest>
