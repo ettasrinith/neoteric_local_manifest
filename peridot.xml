@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project path="device/xiaomi/peridot" name="ettasrinith/android_device_xiaomi_peridot" remote="github" revision="cnb" />
+  <project path="device/xiaomi/peridot-prebuilt" name="ettasrinith/android_device_xiaomi_peridot-prebuilt" remote="github" revision="main" />
+  <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="main" />
+  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="neoteric" revision="cnb" />
+  <project path="hardware/qcom-caf/sm8650/display" name="android_hardware_qcom_display" remote="neoteric" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio" name="android_hardware_qcom_audio" remote="neoteric" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neoteric" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neoteric" revision="cnb-8650" />
+</manifest>
