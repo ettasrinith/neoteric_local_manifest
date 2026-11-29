@@ -4,7 +4,7 @@
   <remote name="neohal" fetch="https://github.com/Neoteric-OS" />
   <remote name="losgh" fetch="https://github.com/LineageOS" />
 
-  <project path="device/xiaomi/peridot" name="android_device_xiaomi_peridot" remote="ett" revision="6dfd3a138b7a3f1906e41bdeea2a83c476260f8f" />
+  <project path="device/xiaomi/peridot" name="android_device_xiaomi_peridot" remote="ett" revision="6df6efe712539b718b019684a5373a59d6f769b8" />
   <project path="device/xiaomi/peridot-prebuilt" name="android_device_xiaomi_peridot-prebuilt" remote="ett" revision="dba7361ed52a8aaf741851b785076b823a1b6b2a" />
   <project path="vendor/xiaomi/peridot" name="android_vendor_xiaomi_peridot" remote="ett" revision="3eaa264a2ce2ee420c0088378be391f76d17cd22" />
   <project path="kernel/xiaomi/sm8635" name="android_kernel_xiaomi_sm8635" remote="ett" revision="c7dc302d724d0dd7e466270aac17d608f5d96973" />
