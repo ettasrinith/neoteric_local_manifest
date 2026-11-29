@@ -11,18 +11,18 @@ git clone https://github.com/ettasrinith/neoteric_local_manifest.git .repo/local
 repo sync -c -j16 --force-sync --no-clone-bundle --no-tags
 ```
 
-## Mandatory post-sync integrity check
-A partial sync can leave `prebuilts/clang/host/linux-x86` with only one tracked
-file, deleting `soong/clangprebuilts.go`. That breaks Soong bootstrap with
-`unrecognized module type "llvm_prebuilt_library_static"` / self-dependency
-cycles. Repair it (this is the original Nov-20 fix):
+## Mandatory post-sync repair
+A loaded server can leave several prebuilt projects with an empty index and all
+files staged as deleted. This removes `soong/clangprebuilts.go` (the real CLO
+LLVM module registration) and breaks Soong bootstrap with `unrecognized module
+type "llvm_prebuilt_library_static"`, libc++ self-dependencies and
+`libclang_rt -> libc` cycles. The same corruption was seen in five prebuilt
+repos. Run the bundled repair script:
 ```bash
-cd ~/neoteric
-if [ ! -f prebuilts/clang/host/linux-x86/soong/clangprebuilts.go ]; then
-  git -C prebuilts/clang/host/linux-x86 reset --hard HEAD
-fi
-test "$(git -C prebuilts/clang/host/linux-x86 ls-files | wc -l)" -gt 1000
+bash ~/.repo/local_manifests/post-sync-repair.sh ~/neoteric
 ```
+It checks and `git reset --hard HEAD`s any broken prebuilt project, then asserts
+`prebuilts/clang/host/linux-x86/soong/clangprebuilts.go` exists.
 
 ## Build
 ```bash
