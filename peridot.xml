@@ -3,11 +3,8 @@
   Peridot (POCO F6 / Redmi Turbo 3) local manifest for Neoteric-OS.
 
   Every project is pinned to an exact commit: no branch head can move under us.
-  All fixes live in ettasrinith forks. On a new server:
-    repo init -u https://github.com/Neoteric-OS/android_manifest -b cnb --depth=1
-    git clone https://github.com/ettasrinith/neoteric_local_manifest -b cnb .repo/local_manifests
-    repo sync -c -j16 --force-sync --no-clone-bundle --no-tags
-    bash .repo/local_manifests/post-sync-repair.sh
+  All fixes live in ettasrinith forks. See BOOTSTRAP.md for the exact
+  init, sync, repair and build commands for a new server.
 -->
 <manifest>
 
@@ -25,7 +22,6 @@
   <!-- Build system -->
   <remove-project name="android_build_soong" />
   <project path="build/soong" name="android_build_soong" remote="ett" revision="39fd33199b0e3b5cb12b233604b6429de5ecb5ff">
-<project path="build/soong" name="android_build_soong" remote="ett" revision="39fd33199b0e3b5cb12b233604b6429de5ecb5ff">
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
@@ -54,7 +50,6 @@
   <!-- Qualcomm common (perf configs + CAF linkfiles) -->
   <remove-project name="android_device_qcom_common" />
   <project path="device/qcom/common" name="android_device_qcom_common" remote="ett" revision="a896fdc281aa94ffa9a866b77eed055ebd6a22c5">
-<project path="device/qcom/common" name="android_device_qcom_common" remote="ett" revision="a896fdc281aa94ffa9a866b77eed055ebd6a22c5">
     <linkfile dest="vendor/qcom/build/tasks/generate_extra_images.mk" src="generate_extra_images.mk" />
     <!-- add guards for CAF repositories -->
     <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
