@@ -36,7 +36,7 @@
 
   <!-- HALs: Xiaomi prebuilt display wins; source renamed in the display fork -->
   <project path="hardware/qcom-caf/sm8650/display" name="android_hardware_qcom_display" remote="ett" revision="265eeae21f41ca7dc1579d7bdc53cb17f46bf6e6" />
-  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="ett" revision="56c02c886988e59192d0844297a70e94eafe9650" />
+  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="ett" revision="c5604ea3bc3c0fcb90cbb7ffc22d011607b160e7" />
 
   <!-- HALs: audio hybrid (source PAL/AGM + Xiaomi prebuilt primary HAL) -->
   <project path="hardware/qcom-caf/sm8650/audio" name="android_hardware_qcom_audio" remote="ett" revision="077b404b1e78236e8335d41197cd691e499dceca" />
