@@ -49,4 +49,14 @@
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
+  <!-- Settings fork: battery information + charging speed -->
+  <remove-project name="android_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="ettasrinith/android_packages_apps_Settings" remote="github" revision="cnb" />
+  <!-- RenderEngine blur texture caching & SurfaceFlinger expensive rendering fixes -->
+  <remove-project name="android_frameworks_native" />
+  <project path="frameworks/native" name="ettasrinith/android_frameworks_native" remote="github" revision="cnb" />
+
+  <!-- PowerHAL EXPENSIVE_RENDERING supportInfo & handleER fix -->
+  <remove-project name="android_vendor_qcom-opensource_power" />
+  <project path="vendor/qcom/opensource/power" name="ettasrinith/android_vendor_qcom-opensource_power" remote="github" revision="cnb" />
 </manifest>
