@@ -39,7 +39,7 @@
   <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="ett" revision="56c02c886988e59192d0844297a70e94eafe9650" />
 
   <!-- HALs: audio hybrid (source PAL/AGM + Xiaomi prebuilt primary HAL) -->
-  <project path="hardware/qcom-caf/sm8650/audio" name="android_hardware_qcom_audio" remote="neohal" revision="e464f7ccdee960a0b88f6fc6889de012eb454427" />
+  <project path="hardware/qcom-caf/sm8650/audio" name="android_hardware_qcom_audio" remote="neohal" revision="ec48796f397e11098d4f4df13af12cba8f234f5f" />
   <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neohal" revision="6e8ce117243487368f83d6abf21d159746616b77" />
   <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neohal" revision="cbb02c22017c63782b7696ff10af1140572440c5" />
 
