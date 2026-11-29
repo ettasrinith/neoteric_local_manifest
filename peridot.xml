@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <project path="device/xiaomi/peridot" name="ettasrinith/android_device_xiaomi_peridot" remote="github" revision="cnb" />
-  <project path="device/xiaomi/peridot-prebuilt" name="ettasrinith/android_device_xiaomi_peridot-prebuilt" remote="github" revision="main" />
-  <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="main" />
-  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="neoteric" revision="cnb" />
-  <project path="hardware/qcom-caf/sm8650/display" name="android_hardware_qcom_display" remote="neoteric" revision="cnb-8650" />
-  <project path="hardware/qcom-caf/sm8650/audio" name="android_hardware_qcom_audio" remote="neoteric" revision="cnb-8650" />
-  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neoteric" revision="cnb-8650" />
-  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neoteric" revision="cnb-8650" />
+  <remote name="ett" fetch="https://github.com/ettasrinith" />
+  <remote name="neohal" fetch="https://github.com/Neoteric-OS" />
+  <remote name="losgh" fetch="https://github.com/LineageOS" />
 
-  <!-- Peridot perf config cliff fixes (fork with 0x10A5 + touch boost tuning) -->
+  <project path="device/xiaomi/peridot" name="android_device_xiaomi_peridot" remote="ett" revision="6dfd3a138b7a3f1906e41bdeea2a83c476260f8f" />
+  <project path="device/xiaomi/peridot-prebuilt" name="android_device_xiaomi_peridot-prebuilt" remote="ett" revision="dba7361ed52a8aaf741851b785076b823a1b6b2a" />
+  <project path="vendor/xiaomi/peridot" name="android_vendor_xiaomi_peridot" remote="ett" revision="51cc3d345ae39772c39bac9c205f93d45459aef2" />
+  <project path="kernel/xiaomi/sm8635" name="android_kernel_xiaomi_sm8635" remote="ett" revision="c7dc302d724d0dd7e466270aac17d608f5d96973" />
+  <project path="kernel/xiaomi/sm8635-modules" name="android_kernel_xiaomi_sm8635-modules" remote="losgh" revision="3f05dcf5fc90e38a2a8bc941ff1c5442e52038e6" />
+  <project path="kernel/xiaomi/sm8635-devicetrees" name="android_kernel_xiaomi_sm8635-devicetrees" remote="losgh" revision="d4c946acbfe6d6dcf51e46d4f01df610bfb12ab9" />
+  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="ett" revision="0cb2b7d24b3ee286b535d01d8da3d3f7b2a6d990" />
+
+  <project path="hardware/qcom-caf/sm8650/display" name="android_hardware_qcom_display" remote="ett" revision="265eeae21f41ca7dc1579d7bdc53cb17f46bf6e6" />
+  <project path="hardware/qcom-caf/sm8650/audio" name="android_hardware_qcom_audio" remote="neohal" revision="e464f7ccdee960a0b88f6fc6889de012eb454427" />
+
   <remove-project name="android_device_qcom_common" />
-  <project path="device/qcom/common" name="ettasrinith/android_device_qcom_common" remote="github" revision="cnb">
+  <project path="device/qcom/common" name="android_device_qcom_common" remote="ett" revision="a896fdc281aa94ffa9a866b77eed055ebd6a22c5">
     <linkfile dest="vendor/qcom/build/tasks/generate_extra_images.mk" src="generate_extra_images.mk" />
     <!-- add guards for CAF repositories -->
     <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
@@ -41,22 +46,22 @@
     <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8750/audio/Android.mk" />
     <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8750/Android.mk" />
     <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+  
   </project>
 
-  <!-- Peridot boot-jar allow list from our soong fork -->
   <remove-project name="android_build_soong" />
-  <project path="build/soong" name="ettasrinith/android_build_soong" remote="github" revision="peridot-boot-jars-allowlist">
+  <project path="build/soong" name="android_build_soong" remote="ett" revision="39fd33199b0e3b5cb12b233604b6429de5ecb5ff">
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  
   </project>
-  <!-- Settings fork: battery information + charging speed -->
-  <remove-project name="android_packages_apps_Settings" />
-  <project path="packages/apps/Settings" name="ettasrinith/android_packages_apps_Settings" remote="github" revision="cnb" />
-  <!-- RenderEngine blur texture caching & SurfaceFlinger expensive rendering fixes -->
-  <remove-project name="android_frameworks_native" />
-  <project path="frameworks/native" name="ettasrinith/android_frameworks_native" remote="github" revision="cnb" />
 
-  <!-- PowerHAL EXPENSIVE_RENDERING supportInfo & handleER fix -->
+  <remove-project name="android_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="ett" revision="460ed059d47c538805fc156737d8bd56088b9ded" />
+
+  <remove-project name="android_frameworks_native" />
+  <project path="frameworks/native" name="android_frameworks_native" remote="ett" revision="b3a3c6016a160ffff0ec706c4ee43e9acedf1668" />
+
   <remove-project name="android_vendor_qcom-opensource_power" />
-  <project path="vendor/qcom/opensource/power" name="ettasrinith/android_vendor_qcom-opensource_power" remote="github" revision="cnb" />
+  <project path="vendor/qcom/opensource/power" name="android_vendor_qcom-opensource_power" remote="ett" revision="10b66efb24c6b4b32f42d0e01d5d8b70f63a46c3" />
 </manifest>
