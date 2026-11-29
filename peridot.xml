@@ -47,6 +47,10 @@
   <remove-project name="android_vendor_qcom-opensource_power" />
   <project path="vendor/qcom/opensource/power" name="android_vendor_qcom-opensource_power" remote="ett" revision="10b66efb24c6b4b32f42d0e01d5d8b70f63a46c3" />
 
+  <!-- Thermal HAL (soc 614 / Pineapple sensor config fix) -->
+  <remove-project name="platform/hardware/qcom/thermal" />
+  <project path="vendor/qcom/opensource/thermal-hal" name="android_hardware_qcom_thermal" remote="ett" revision="2766c36777ea177a429c8bb71d3a6389f7626d14" />
+
   <!-- Qualcomm common (perf configs + CAF linkfiles) -->
   <remove-project name="android_device_qcom_common" />
   <project path="device/qcom/common" name="android_device_qcom_common" remote="ett" revision="a896fdc281aa94ffa9a866b77eed055ebd6a22c5">
