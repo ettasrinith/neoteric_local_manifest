@@ -14,6 +14,8 @@
 
   <project path="hardware/qcom-caf/sm8650/display" name="android_hardware_qcom_display" remote="ett" revision="265eeae21f41ca7dc1579d7bdc53cb17f46bf6e6" />
   <project path="hardware/qcom-caf/sm8650/audio" name="android_hardware_qcom_audio" remote="neohal" revision="e464f7ccdee960a0b88f6fc6889de012eb454427" />
+  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neohal" revision="6e8ce117243487368f83d6abf21d159746616b77" />
+  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neohal" revision="cbb02c22017c63782b7696ff10af1140572440c5" />
 
   <remove-project name="android_device_qcom_common" />
   <project path="device/qcom/common" name="android_device_qcom_common" remote="ett" revision="a896fdc281aa94ffa9a866b77eed055ebd6a22c5">
