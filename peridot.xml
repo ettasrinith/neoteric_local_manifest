@@ -53,7 +53,7 @@
 
   <!-- Qualcomm common (perf configs + CAF linkfiles) -->
   <remove-project name="android_device_qcom_common" />
-  <project path="device/qcom/common" name="android_device_qcom_common" remote="ett" revision="a896fdc281aa94ffa9a866b77eed055ebd6a22c5">
+  <project path="device/qcom/common" name="android_device_qcom_common" remote="ett" revision="26c482d136e1321a357f254f3fe4e0a679ef1ce3">
     <linkfile dest="vendor/qcom/build/tasks/generate_extra_images.mk" src="generate_extra_images.mk" />
     <!-- add guards for CAF repositories -->
     <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />

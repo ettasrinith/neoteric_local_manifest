@@ -110,8 +110,11 @@ display. Do **not** remove the `_src_disabled` suffixes.
   suppressed perf. The upstream dummy sensor is left untouched, matching CLO.
 - `frameworks/native` @ `b3a3c601` and `packages/apps/Settings` @ `460ed059` —
   ADPF rendering-hint / blur plumbing.
-- `build/soong` @ `39fd3319` and `device/qcom/common` @ `a896fdc2` — build fixes
-  and CAF linkfile guards.
+- `build/soong` @ `39fd3319` — build fixes.
+- `device/qcom/common` @ `26c482d1` — CAF linkfile guards + perf configs.
+  Expensive rendering hint `0x10A5` is declared for **both** `pineapple` and
+  `cliffs` with `Timeout="0"` (held for the whole blur) and a GPU 680 MHz +
+  CPU-floor boost (BIG 1824 / LITTLE 1478 / PRIME 1651 MHz).
 - Kernel stays **full source** at `kernel/xiaomi/sm8635` @ `c7dc302d`, with
   `sm8635-modules` / `sm8635-devicetrees` from LineageOS. No prebuilt kernel and
   no prebuilt `.ko` used as the kernel.
