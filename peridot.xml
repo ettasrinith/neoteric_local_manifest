@@ -27,7 +27,7 @@
   </project>
 
   <!-- Device / vendor / kernel -->
-  <project path="device/xiaomi/peridot" name="android_device_xiaomi_peridot" remote="ett" revision="79b82804f7e9d80d054fba0fe622df309da20f6b" />
+  <project path="device/xiaomi/peridot" name="android_device_xiaomi_peridot" remote="ett" revision="7099fb4c69df6193fbbd2dbc2df22f581869a684" />
   <project path="device/xiaomi/peridot-prebuilt" name="android_device_xiaomi_peridot-prebuilt" remote="ett" revision="dba7361ed52a8aaf741851b785076b823a1b6b2a" />
   <project path="vendor/xiaomi/peridot" name="android_vendor_xiaomi_peridot" remote="ett" revision="3eaa264a2ce2ee420c0088378be391f76d17cd22" />
   <project path="kernel/xiaomi/sm8635" name="android_kernel_xiaomi_sm8635" remote="ett" revision="c7dc302d724d0dd7e466270aac17d608f5d96973" />
