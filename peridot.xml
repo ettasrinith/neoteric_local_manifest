@@ -43,6 +43,10 @@
   <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neohal" revision="6e8ce117243487368f83d6abf21d159746616b77" />
   <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neohal" revision="cbb02c22017c63782b7696ff10af1140572440c5" />
 
+  <!-- Themes / fonts (MiSans swap) -->
+  <remove-project name="android_vendor_themes" />
+  <project path="vendor/themes" name="android_vendor_themes" remote="ett" revision="b25539d5fa32b5a00994f9163f257b49037e5fcb" />
+
   <!-- Performance / power -->
   <remove-project name="android_vendor_qcom-opensource_power" />
   <project path="vendor/qcom/opensource/power" name="android_vendor_qcom-opensource_power" remote="ett" revision="10b66efb24c6b4b32f42d0e01d5d8b70f63a46c3" />
