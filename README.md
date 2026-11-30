@@ -95,7 +95,7 @@ display. Do **not** remove the `_src_disabled` suffixes.
 ---
 
 ## Other pinned fixes (what each pin is for)
-- `device/xiaomi/peridot` @ `79b82804` — doze sensor type strings
+- `device/xiaomi/peridot` @ `7099fb4c` — doze sensor type strings
   `org.lineageos.sensor.*`, blur props, audio/display config copies.
 - `device/xiaomi/peridot-prebuilt` @ `dba7361e` — device prebuilt blobs.
 - `vendor/xiaomi/peridot` @ `3eaa264a` — **current Xiaomi vendor tree**; keep it.
@@ -149,3 +149,7 @@ SELinux. An empty `getprop` is **not** proof the prop is absent.
   `settings put global wifi_sleep_policy 1`,
   `settings put global mobile_data_always_on 1`.
 - Rotate the GitHub token after heavy API use.
+
+**Release safety:** the two DEBUG boot-logging commits (01f7fb2, 9f284c1)
+were removed from the tree. No permissive SELinux, no root adbd, no
+`/metadata` log streaming in the shipping build.
