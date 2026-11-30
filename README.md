@@ -95,19 +95,24 @@ display. Do **not** remove the `_src_disabled` suffixes.
 ---
 
 ## Other pinned fixes (what each pin is for)
-- `device/xiaomi/peridot` @ `7099fb4c` — doze sensor type strings
-  `org.lineageos.sensor.*`, blur props, audio/display config copies.
+- `device/xiaomi/peridot` @ `9a6f5a5` — doze sensor type strings
+  `org.lineageos.sensor.*`, blur props, audio/display config copies, and
+  AOSPA-style sepolicy letting the power HAL write the KGSL devfreq floor
+  used by Laminar (`vendor_sysfs_devfreq`).
 - `device/xiaomi/peridot-prebuilt` @ `dba7361e` — device prebuilt blobs.
 - `vendor/xiaomi/peridot` @ `3eaa264a` — **current Xiaomi vendor tree**; keep it.
   TheMuppets blobs are checked only, never used.
-- `hardware/xiaomi` @ `4277c19b` — doze sensors: double-tap, single-tap and
+- `hardware/xiaomi` @ `614a98d9` — doze sensors: double-tap, single-tap and
   UDFPS are compiled in via the `SENSORS_XIAOMI` soong config flags declared in
-  `BoardConfig.mk`, matching the AOSPA/ShadeDark pattern. Runtime props still
-  act as the off switch (default `true`).
+  `BoardConfig.mk`, matching the AOSPA/ShadeDark pattern. The subhal module is
+  named `sensors.xiaomi` so it installs as `sensors.xiaomi.so`, matching
+  `hals.conf` and `device.mk`. Runtime props still act as the off switch
+  (default `true`).
 - `vendor/qcom/opensource/power` @ `1a890637` — AOSPA-style Laminar ADPF
   controller (dynamic uclamp + GPU floor with lease) ported from
   `aospa-shadedark`; `Power.cpp` always advertises mode 6 and calls both the
-  perf hint `0x10A5` and `LaminarController::setExpensiveRendering()`.
+  perf hint `0x10A5` and `LaminarController::setExpensiveRendering()`. The
+  matching KGSL devfreq sepolicy lives in the `device/xiaomi/peridot` pin.
 - `vendor/qcom/opensource/thermal-hal` @ `2766c367` — add SoC id `614` →
   `pineapple_common` mapping. Fixes the fake "test sensor" SEVERE at 30 °C that
   suppressed perf. The upstream dummy sensor is left untouched, matching CLO.
