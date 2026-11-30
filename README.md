@@ -100,11 +100,14 @@ display. Do **not** remove the `_src_disabled` suffixes.
 - `device/xiaomi/peridot-prebuilt` @ `dba7361e` — device prebuilt blobs.
 - `vendor/xiaomi/peridot` @ `3eaa264a` — **current Xiaomi vendor tree**; keep it.
   TheMuppets blobs are checked only, never used.
-- `hardware/xiaomi` @ `c5604ea3` — `sensors/v2/SensorsSubHal.cpp`: double-tap,
-  single-tap and UDFPS gates default to `true`. Setting the prop to `0` is the
-  off switch. Needed because the props are not reliably readable.
-- `vendor/qcom/opensource/power` @ `10b66efb` — `powerhint.xml` GPU floor
-  `0x000010A5` for mode 6 (`EXPENSIVE_RENDERING`).
+- `hardware/xiaomi` @ `4277c19b` — doze sensors: double-tap, single-tap and
+  UDFPS are compiled in via the `SENSORS_XIAOMI` soong config flags declared in
+  `BoardConfig.mk`, matching the AOSPA/ShadeDark pattern. Runtime props still
+  act as the off switch (default `true`).
+- `vendor/qcom/opensource/power` @ `1a890637` — AOSPA-style Laminar ADPF
+  controller (dynamic uclamp + GPU floor with lease) ported from
+  `aospa-shadedark`; `Power.cpp` always advertises mode 6 and calls both the
+  perf hint `0x10A5` and `LaminarController::setExpensiveRendering()`.
 - `vendor/qcom/opensource/thermal-hal` @ `2766c367` — add SoC id `614` →
   `pineapple_common` mapping. Fixes the fake "test sensor" SEVERE at 30 °C that
   suppressed perf. The upstream dummy sensor is left untouched, matching CLO.
