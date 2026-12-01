@@ -1,88 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Peridot (POCO F6 / Redmi Turbo 3) local manifest for Neoteric-OS.
-
-  Every project is pinned to an exact commit: no branch head can move under us.
-  All fixes live in ettasrinith forks. See BOOTSTRAP.md for the exact
-  init, sync, repair and build commands for a new server.
+  Device, vendor, kernel, and HAL manifest for Xiaomi POCO F6 / Redmi Turbo 3 (peridot)
+  on Neoteric-OS (cnb).
 -->
 <manifest>
 
-  <!-- Remotes -->
-  <remote name="ett" fetch="https://github.com/ettasrinith" />
-  <remote name="neohal" fetch="https://github.com/Neoteric-OS" />
-  <remote name="losgh" fetch="https://github.com/LineageOS" />
+  <!-- Device -->
+  <project path="device/xiaomi/peridot" name="ettasrinith/android_device_xiaomi_peridot" remote="github" revision="cnb" />
+  <project path="device/xiaomi/peridot-prebuilt" name="ettasrinith/android_device_xiaomi_peridot-prebuilt" remote="github" revision="main" clone-depth="1" />
 
-  <!-- Framework / ROM apps -->
-  <remove-project name="android_frameworks_native" />
-  <project path="frameworks/native" name="android_frameworks_native" remote="ett" revision="b3a3c6016a160ffff0ec706c4ee43e9acedf1668" />
-  <remove-project name="android_packages_apps_Settings" />
-  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="ett" revision="460ed059d47c538805fc156737d8bd56088b9ded" />
+  <!-- Vendor -->
+  <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="main" clone-depth="1" />
 
-  <!-- Build system -->
-  <remove-project name="android_build_soong" />
-  <project path="build/soong" name="android_build_soong" remote="ett" revision="39fd33199b0e3b5cb12b233604b6429de5ecb5ff">
-    <linkfile src="root.bp" dest="Android.bp" />
-    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
-  </project>
+  <!-- Kernel -->
+  <project path="kernel/xiaomi/sm8635" name="ettasrinith/android_kernel_xiaomi_sm8635" remote="github" revision="pure-24.0" />
+  <project path="kernel/xiaomi/sm8635-modules" name="android_kernel_xiaomi_sm8635-modules" remote="lineage" revision="lineage-24.0" />
+  <project path="kernel/xiaomi/sm8635-devicetrees" name="android_kernel_xiaomi_sm8635-devicetrees" remote="lineage" revision="lineage-24.0" />
 
-  <!-- Device / vendor / kernel -->
-  <project path="device/xiaomi/peridot" name="android_device_xiaomi_peridot" remote="ett" revision="9a6f5a5216fb98bb4399ac4a6b506953520843d6" />
-  <project path="device/xiaomi/peridot-prebuilt" name="android_device_xiaomi_peridot-prebuilt" remote="ett" revision="dba7361ed52a8aaf741851b785076b823a1b6b2a" />
-  <project path="vendor/xiaomi/peridot" name="android_vendor_xiaomi_peridot" remote="ett" revision="3eaa264a2ce2ee420c0088378be391f76d17cd22" />
-  <project path="kernel/xiaomi/sm8635" name="android_kernel_xiaomi_sm8635" remote="ett" revision="c7dc302d724d0dd7e466270aac17d608f5d96973" />
-  <project path="kernel/xiaomi/sm8635-modules" name="android_kernel_xiaomi_sm8635-modules" remote="losgh" revision="3f05dcf5fc90e38a2a8bc941ff1c5442e52038e6" />
-  <project path="kernel/xiaomi/sm8635-devicetrees" name="android_kernel_xiaomi_sm8635-devicetrees" remote="losgh" revision="d4c946acbfe6d6dcf51e46d4f01df610bfb12ab9" />
+  <!-- Hardware -->
+  <project path="hardware/xiaomi" name="ettasrinith/android_hardware_xiaomi" remote="github" revision="lineage-24.0-peridot" />
+  <project path="hardware/qcom-caf/sm8650/display" name="ettasrinith/android_hardware_qcom_display" remote="github" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio" name="ettasrinith/android_hardware_qcom_audio" remote="github" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neoteric" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neoteric" revision="cnb-8650" />
 
-  <!-- HALs: Xiaomi prebuilt display wins; source renamed in the display fork -->
-  <project path="hardware/qcom-caf/sm8650/display" name="android_hardware_qcom_display" remote="ett" revision="265eeae21f41ca7dc1579d7bdc53cb17f46bf6e6" />
-  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="ett" revision="614a98d9cbc07940b5c8a15b06e523fc302978cd" />
-
-  <!-- HALs: audio hybrid (source PAL/AGM + Xiaomi prebuilt primary HAL) -->
-  <project path="hardware/qcom-caf/sm8650/audio" name="android_hardware_qcom_audio" remote="ett" revision="077b404b1e78236e8335d41197cd691e499dceca" />
-  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neohal" revision="6e8ce117243487368f83d6abf21d159746616b77" />
-  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neohal" revision="cbb02c22017c63782b7696ff10af1140572440c5" />
-
-  <!-- Performance / power -->
+  <!-- QCOM HALs -->
   <remove-project name="android_vendor_qcom-opensource_power" />
-  <project path="vendor/qcom/opensource/power" name="android_vendor_qcom-opensource_power" remote="ett" revision="1a890637e44751481480a134b3934665a05e60dd" />
+  <project path="vendor/qcom/opensource/power" name="ettasrinith/android_vendor_qcom-opensource_power" remote="github" revision="cnb" />
 
-  <!-- Thermal HAL (soc 614 / Pineapple sensor config fix) -->
   <remove-project name="platform/hardware/qcom/thermal" />
-  <project path="vendor/qcom/opensource/thermal-hal" name="android_hardware_qcom_thermal" remote="ett" revision="2766c36777ea177a429c8bb71d3a6389f7626d14" />
-
-  <!-- Qualcomm common (perf configs + CAF linkfiles) -->
-  <remove-project name="android_device_qcom_common" />
-  <project path="device/qcom/common" name="android_device_qcom_common" remote="ett" revision="26c482d136e1321a357f254f3fe4e0a679ef1ce3">
-    <linkfile dest="vendor/qcom/build/tasks/generate_extra_images.mk" src="generate_extra_images.mk" />
-    <!-- add guards for CAF repositories -->
-    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8996/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8996/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8998/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8998/Android.mk" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sdm660/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sdm845/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sdm845/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8150/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8250/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8350/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8450/audio/Android.mk" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8450/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8550/audio/Android.mk" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8550/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8650/audio/Android.mk" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8650/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8750/audio/Android.mk" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8750/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
-  </project>
+  <project path="vendor/qcom/opensource/thermal-hal" name="android_hardware_qcom_thermal" remote="lineage" revision="lineage-24.0" />
 
 </manifest>
