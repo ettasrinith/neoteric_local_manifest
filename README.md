@@ -19,5 +19,5 @@ m otapackage
 ## Notes
 - **Audio (`sm8650/audio`):** Hybrid stack — `libagmclient`, `libsndcardparser`, and tinyalsa plugins build from CAF source while `audio.primary.pineapple.so` and core AGM/PAL libraries remain Xiaomi prebuilts.
 - **Display (`sm8650/display`):** Colliding source modules are suffixed with `_src_disabled` so Xiaomi prebuilt composer/display blobs are selected.
-- **Thermal (`vendor/qcom/opensource/thermal-hal`):** Uses `LineageOS/android_hardware_qcom_thermal` (`lineage-24.0`), which includes native `cliffs` / SoC ID `614` (`cliffs7`) sensor maps.
-- **Power (`vendor/qcom/opensource/power`):** Uses `ettasrinith/android_vendor_qcom-opensource_power` (`cnb`) with AOSPA Laminar ADPF and `cliffs` `0x10A5` GPU hint.
+- **Thermal (`vendor/qcom/opensource/thermal-hal`):** Uses `ettasrinith/android_hardware_qcom_thermal` (`cnb`), mapping SoC ID `614` (`peridot` / `cliffs7`) and `632` to `cliffs_common` (8 CPU, 4 GPU, 4 NPU zones) without `cliffs_specific` (`sys-therm-4` is absent in peridot DTS).
+- **Power (`vendor/qcom/opensource/power`):** Uses `ettasrinith/android_vendor_qcom-opensource_power` (`cnb`) with Binder ADPF / Laminar controller owning transient CPU `uclamp.min` and GPU floor leases.

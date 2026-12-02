@@ -29,6 +29,6 @@
   <project path="vendor/qcom/opensource/power" name="ettasrinith/android_vendor_qcom-opensource_power" remote="github" revision="cnb" />
 
   <remove-project name="platform/hardware/qcom/thermal" />
-  <project path="vendor/qcom/opensource/thermal-hal" name="android_hardware_qcom_thermal" remote="lineage" revision="lineage-24.0" />
+  <project path="vendor/qcom/opensource/thermal-hal" name="ettasrinith/android_hardware_qcom_thermal" remote="github" revision="cnb" />
 
 </manifest>
