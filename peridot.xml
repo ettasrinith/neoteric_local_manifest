@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Device, vendor, kernel, and HAL manifest for Xiaomi POCO F6 / Redmi Turbo 3 (peridot)
+  on Neoteric-OS (cnb).
+-->
+<manifest>
+
+  <!-- Device -->
+  <project path="device/xiaomi/peridot" name="ettasrinith/android_device_xiaomi_peridot" remote="github" revision="cnb" />
+  <project path="device/xiaomi/peridot-prebuilt" name="ettasrinith/android_device_xiaomi_peridot-prebuilt" remote="github" revision="main" clone-depth="1" />
+
+  <!-- Vendor -->
+  <project path="vendor/xiaomi/peridot" name="ettasrinith/android_vendor_xiaomi_peridot" remote="github" revision="main" clone-depth="1" />
+
+  <!-- Kernel -->
+  <project path="kernel/xiaomi/sm8635" name="ettasrinith/android_kernel_xiaomi_sm8635" remote="github" revision="pure-24.0" />
+  <project path="kernel/xiaomi/sm8635-modules" name="android_kernel_xiaomi_sm8635-modules" remote="lineage" revision="lineage-24.0" />
+  <project path="kernel/xiaomi/sm8635-devicetrees" name="android_kernel_xiaomi_sm8635-devicetrees" remote="lineage" revision="lineage-24.0" />
+
+  <!-- Hardware -->
+  <project path="hardware/xiaomi" name="ettasrinith/android_hardware_xiaomi" remote="github" revision="lineage-24.0-peridot" />
+  <project path="hardware/qcom-caf/sm8650/display" name="ettasrinith/android_hardware_qcom_display" remote="github" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio" name="ettasrinith/android_hardware_qcom_audio" remote="github" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/agm" name="android_vendor_qcom_opensource_agm" remote="neoteric" revision="cnb-8650" />
+  <project path="hardware/qcom-caf/sm8650/audio/primary-hal" name="android_vendor_qcom_opensource_arpal-lx" remote="neoteric" revision="cnb-8650" />
+
+  <!-- QCOM HALs -->
+  <remove-project name="android_vendor_qcom-opensource_power" />
+  <project path="vendor/qcom/opensource/power" name="ettasrinith/android_vendor_qcom-opensource_power" remote="github" revision="cnb" />
+
+  <remove-project name="platform/hardware/qcom/thermal" />
+  <project path="vendor/qcom/opensource/thermal-hal" name="ettasrinith/android_hardware_qcom_thermal" remote="github" revision="cnb" />
+
+</manifest>
